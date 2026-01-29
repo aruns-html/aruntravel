@@ -1,0 +1,1132 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveUp | Premium Business Car Rentals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2a5bd7;
+            --business-blue: #1e3a8a;
+            --light-blue: #eff6ff;
+            --charcoal: #2d3748;
+            --light-charcoal: #4a5568;
+            --pure-white: #ffffff;
+            --off-white: #f8fafc;
+            --success-green: #10b981;
+            --accent-gold: #f59e0b;
+            --metallic: #94a3b8;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background-color: var(--pure-white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 24px;
+            color: var(--accent-gold);
+        }
+
+        .logo span {
+            color: var(--business-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 35px;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--charcoal);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--light-blue) 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeLeft 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--business-blue);
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            color: var(--light-charcoal);
+            max-width: 500px;
+        }
+
+        .highlight-box {
+            background-color: var(--pure-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-gold);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-size: 16px;
+            color: var(--charcoal);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--pure-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--business-blue);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(42, 91, 215, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background-color: var(--success-green);
+            color: var(--pure-white);
+        }
+
+        .btn-success:hover {
+            background-color: #0da271;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeRight 1s ease-out;
+        }
+
+        .hero-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--pure-white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--light-charcoal);
+        }
+
+        /* Car Collection */
+        .car-collection {
+            padding: 100px 0;
+            background-color: var(--pure-white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--business-blue);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--light-charcoal);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background-color: var(--light-blue);
+            border-radius: 50px;
+            padding: 5px;
+            width: fit-content;
+            margin: 0 auto 50px;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--light-charcoal);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--pure-white);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: var(--pure-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--success-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .car-badge.business {
+            background-color: var(--business-blue);
+        }
+
+        .car-badge.popular {
+            background-color: var(--accent-gold);
+        }
+
+        .car-image {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.05);
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-model {
+            font-size: 22px;
+            color: var(--business-blue);
+            margin-bottom: 8px;
+        }
+
+        .car-price {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .car-price span {
+            font-size: 14px;
+            color: var(--light-charcoal);
+            font-weight: normal;
+        }
+
+        .car-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            color: var(--light-charcoal);
+            font-size: 14px;
+        }
+
+        .feature i {
+            margin-right: 6px;
+            color: var(--primary-blue);
+        }
+
+        .rent-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-blue);
+            color: var(--pure-white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rent-btn i {
+            margin-right: 8px;
+        }
+
+        .rent-btn:hover {
+            background-color: var(--business-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Business Section */
+        .business-section {
+            padding: 100px 0;
+            background-color: var(--light-blue);
+        }
+
+        .business-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .business-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .business-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .business-content h2 {
+            font-size: 36px;
+            color: var(--business-blue);
+            margin-bottom: 20px;
+        }
+
+        .business-content p {
+            font-size: 17px;
+            margin-bottom: 25px;
+            color: var(--light-charcoal);
+        }
+
+        .business-features {
+            margin-top: 30px;
+        }
+
+        .business-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .business-feature i {
+            color: var(--primary-blue);
+            font-size: 20px;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--pure-white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: var(--pure-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--light-charcoal);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            color: var(--business-blue);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: var(--light-charcoal);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--business-blue) 100%);
+            color: var(--pure-white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--business-blue);
+            color: var(--pure-white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            color: var(--pure-white);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-gold);
+            left: 0;
+            bottom: 0;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pure-white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero-content, .business-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-visual {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--pure-white);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero {
+                padding: 140px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .pricing-tabs {
+                flex-direction: column;
+                width: 100%;
+                border-radius: var(--border-radius);
+            }
+            
+            .tab-btn {
+                border-radius: var(--border-radius);
+                margin-bottom: 5px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo"><i class="fas fa-car"></i>Drive<span>Up</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collection">Cars</a></li>
+                <li><a href="#business">Business</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Drive <span>Business Class</span> Without The First Class Price</h1>
+                    <p>Premium car rentals designed for ambitious professionals. Experience luxury that elevates your business image at prices that make sense.</p>
+                    
+                    <div class="highlight-box">
+                        <p><i class="fas fa-check-circle" style="color: var(--success-green); margin-right: 8px;"></i> <strong>Special Offer:</strong> Get 20% off your first business rental. Perfect for meetings, client visits, and corporate events.</p>
+                    </div>
+                    
+                    <div class="cta-buttons">
+                        <a href="#collection" class="btn btn-primary"><i class="fas fa-search"></i> Explore Cars</a>
+                        <a href="#" class="btn btn-secondary"><i class="fas fa-calendar-alt"></i> Book Now</a>
+                        <a href="#" class="btn btn-success"><i class="fas fa-phone-alt"></i> Business Inquiry</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Business Professional with Luxury Car">
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5,000+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">₹2,499</div>
+                            <div class="stat-label">Starting From</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Collection -->
+    <section class="car-collection" id="collection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Smart Cars for Smart Professionals</h2>
+                <p>Choose from our premium selection of business-appropriate vehicles that balance luxury with value.</p>
+            </div>
+            
+            <div class="pricing-tabs">
+                <button class="tab-btn active" data-category="all">All Cars</button>
+                <button class="tab-btn" data-category="business">Business Class</button>
+                <button class="tab-btn" data-category="premium">Premium Luxury</button>
+                <button class="tab-btn" data-category="economy">Value Picks</button>
+            </div>
+            
+            <div class="cars-grid">
+                <!-- Car 1 - Business Class -->
+                <div class="car-card" data-category="business">
+                    <div class="car-badge business">Business Class</div>
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80" alt="Toyota Camry">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Toyota Camry Hybrid</h3>
+                        <div class="car-price">₹3,499/day <span>(+ taxes)</span></div>
+                        
+                        <div class="car-features">
+                            <div class="feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Hybrid</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-cogs"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-user-friends"></i>
+                                <span>5 Seats</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-suitcase"></i>
+                                <span>Large Boot</span>
+                            </div>
+                        </div>
+                        
+                        <button class="rent-btn"><i class="fas fa-calendar-check"></i> Book This Car</button>
+                    </div>
+                </div>
+                
+                <!-- Car 2 - Premium Luxury -->
+                <div class="car-card" data-category="premium">
+                    <div class="car-badge popular">Most Popular</div>
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="BMW 5 Series">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">BMW 5 Series</h3>
+                        <div class="car-price">₹6,999/day <span>(+ taxes)</span></div>
+                        
+                        <div class="car-features">
+                            <div class="feature">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Premium</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-cogs"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-user-friends"></i>
+                                <span>5 Seats</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-wifi"></i>
+                                <span>WiFi</span>
+                            </div>
+                        </div>
+                        
+                        <button class="rent-btn"><i class="fas fa-calendar-check"></i> Book This Car</button>
+                    </div>
+                </div>
+                
+                <!-- Car 3 - Value Pick -->
+                <div class="car-card" data-category="economy">
+                    <div class="car-badge">Value Pick</div>
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1032&q=80" alt="Honda City">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Honda City</h3>
+                        <div class="car-price">₹2,499/day <span>(+ taxes)</span></div>
+                        
+                        <div class="car-features">
+                            <div class="feature">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>25 km/l</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-cogs"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-user-friends"></i>
+                                <span>5 Seats</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-music"></i>
+                                <span>Premium Audio</span>
+                            </div>
+                        </div>
+                        
+                        <button class="rent-btn"><i class="fas fa-calendar-check"></i> Book This Car</button>
+                    </div>
+                </div>
+                
+                <!-- Car 4 - Business Class -->
+                <div class="car-card" data-category="business">
+                    <div class="car-badge business">Business Class</div>
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1606664515524-ed0f0a9f2d06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Mercedes E-Class">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-model">Mercedes E-Class</h3>
+                        <div class="car-price">₹8,499/day <span>(+ taxes)</span></div>
+                        
+                        <div class="car-features">
+                            <div class="feature">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Luxury</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-cogs"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-user-friends"></i>
+                                <span>5 Seats</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-sun"></i>
+                                <span>Panoramic Roof</span>
+                            </div>
+                        </div>
+                        
+                        <button class="rent-btn"><i class="fas fa-calendar-check"></i> Book This Car</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Section -->
+    <section class="business-section" id="business">
+        <div class="container">
+            <div class="business-container">
+                <div class="business-image">
+                    <img src="https://images.unsplash.com/photo-1537511446984-935f663eb2f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Business Meeting">
+                </div>
+                <div class="business-content">
+                    <h2>Elevate Your Business Presence</h2>
+                    <p>Arrive in style and make the right impression. Our premium car rental service is tailored for professionals who understand that image matters in business.</p>
+                    <p>From client meetings to corporate events, our business-class vehicles provide the perfect balance of comfort, professionalism, and value.</p>
+                    
+                    <div class="business-features">
+                        <div class="business-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Corporate Accounts</h4>
+                                <p>Special rates and billing for companies with multiple employees.</p>
+                            </div>
+                        </div>
+                        <div class="business-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Airport Pickup/Drop</h4>
+                                <p>Seamless airport transfers for business travelers.</p>
+                            </div>
+                        </div>
+                        <div class="business-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Chauffeur Services</h4>
+                                <p>Professional drivers available for important meetings and events.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-building"></i> Setup Corporate Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted by Ambitious Professionals</h2>
+                <p>See what our customers say about driving business-class without the first-class price.</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Renting the BMW 5 Series for my client meetings was a game-changer. The car made the right impression without breaking my budget. DriveUp understands what professionals need."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <h4>Rahul Kapoor</h4>
+                            <p>Sales Director, Tech Solutions Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As a startup founder, I need to look established when meeting investors. The Mercedes E-Class from DriveUp gave me that premium feel at a fraction of owning one. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Founder, GreenTech Innovations</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Perfect for my week-long business trip. The Toyota Camry Hybrid was fuel-efficient, comfortable, and looked professional. The booking process was seamless from app to pickup."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h4>Arun Mehta</h4>
+                            <p>Regional Manager, PharmaCorp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
